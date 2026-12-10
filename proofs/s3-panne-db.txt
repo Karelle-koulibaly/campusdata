@@ -1,0 +1,18 @@
+== PANNE
+ Container campusdata-db-1  Stopping
+ Container campusdata-db-1  Stopped
+live  : 200
+ready : 503
+worker-1  | 2026-12-10 20:54:41,246 ERROR base indisponible, nouvel essai dans 5.0 s
+worker-1  | 2026-12-10 20:54:49,596 ERROR base indisponible, nouvel essai dans 5.0 s
+stream-1  | 2026-12-10 20:54:33,805 INFO message partition 1 offset 187 : accepted
+stream-1  | 2026-12-10 20:54:33,840 INFO message partition 1 offset 188 : accepted
+stream-1  | 2026-12-10 20:54:47,218 ERROR base indisponible, message relu dans 5 s
+== REPRISE
+ Container campusdata-db-1  Starting
+ Container campusdata-db-1  Started
+ready : 200
+{"status":"succeeded","rows_accepted":4,"rows_rejected":7,"rows_duplicate":1}
+stream-1  | 2026-12-10 20:57:23,856 INFO message partition 2 offset 108 : accepted
+stream-1  | 2026-12-10 20:57:23,885 INFO message partition 1 offset 222 : accepted
+stream-1  | 2026-12-10 20:57:23,904 INFO message partition 1 offset 223 : accepted

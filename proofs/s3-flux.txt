@@ -1,0 +1,13 @@
+== consommateur arrêté
+
+Consumer group 'campus-stream' has no active members.
+
+GROUP           TOPIC               PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID     HOST            CLIENT-ID
+campus-stream   campus.measurements 2          153             157             4               -               -               -
+campus-stream   campus.measurements 1          309             317             8               -               -               -
+== consommateur relancé
+
+GROUP           TOPIC               PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+campus-stream   campus.measurements 2          158             158             0               rdkafka-c4c96a32-bcaa-4bc2-b1bc-6465b3304421 /172.18.0.8     rdkafka
+campus-stream   campus.measurements 1          322             322             0               rdkafka-c4c96a32-bcaa-4bc2-b1bc-6465b3304421 /172.18.0.8     rdkafka
+campus-stream   campus.measurements 0          -               0               -               rdkafka-c4c96a32-bcaa-4bc2-b1bc-6465b3304421 /172.18.0.8     rdkafka

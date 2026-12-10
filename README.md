@@ -2,6 +2,52 @@
 
 Ce dossier est un **starter pédagogique**, pas l'application terminée. CampusData ingère des fichiers CSV de mesures de qualité de l'air (CO₂, température, humidité) et calcule des indicateurs par salle. Les routes métier, le worker d'ingestion et l'**interface** sont à réaliser en séance 2 selon l'énoncé. Les configurations d'infrastructure sont fournies pour être adaptées, exécutées et expliquées.
 
+## Lancer la pile Compose (S3)
+
+Prérequis : Docker Desktop démarré, Git Bash, terminal ouvert à la racine du dépôt.
+
+### Premier lancement
+
+1. Créer le fichier `.env` (une seule fois, jamais commité) :
+
+```bash
+cp .env.example .env
+```
+
+   Dans `.env`, remplacer les deux `CHANGE_ME` par le même mot de passe hexadécimal (`openssl rand -hex 16`).
+
+2. Construire les images, créer les tables, puis démarrer :
+
+```bash
+set -a; source .env; set +a
+export APP_VERSION=$(git rev-parse HEAD)
+docker compose build
+docker compose up -d db
+docker compose run --rm api python -m app.init_db
+docker compose up -d
+docker compose ps
+```
+
+3. Ouvrir <http://127.0.0.1:8090> (port 8090, car 8080 est déjà occupé sur le poste de développement).
+
+Les sept services : `db`, `api`, `worker`, `web`, `kafka`, `simulator`, `stream`. Seul `web` est publié sur le poste.
+
+### Au quotidien
+
+Recharger d'abord les variables : `set -a; source .env; set +a`
+
+| Je veux | Commande |
+|---|---|
+| Démarrer | `docker compose up -d` |
+| Voir l'état | `docker compose ps` |
+| Lire les logs | `docker compose logs -f worker` (ou `stream`) |
+| Appliquer une modification | `export APP_VERSION=$(git rev-parse HEAD)` puis `docker compose up -d --build` |
+| Arrêter en gardant les données | `docker compose down` |
+
+**Ne pas utiliser `docker compose down -v`** : l'option supprime les volumes `pgdata` et `kafkadata`.
+
+En cas d'erreur 502 après la recréation de l'API : `docker compose restart web`.
+
 ## Utilisation
 
 1. Copier tout le dossier dans un **dépôt étudiant** distinct, fichiers cachés compris.
