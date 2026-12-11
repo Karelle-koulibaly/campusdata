@@ -1,18 +1,70 @@
-/* CONTEXTE ÉTUDIANT : S2, styles de votre interface.
-   À ADAPTER : mise en page et états visuels sans supprimer les libellés/focus.
-   CONTRÔLE : petit écran, clavier et messages lisibles en cas d’erreur. */
-/* Socle de lisibilité ; compléter la mise en page pendant la séance 2.
-   Utiliser des classes pour les états chargement/erreur/vide ; la couleur
-   seule ne doit pas porter une information de statut. Ajouter du texte. */
-:root { font-family: system-ui, sans-serif; color-scheme: light dark; }
-body { margin: 0; line-height: 1.5; }
-/* Une largeur limitée rend les formulaires lisibles sur grand écran.
-   Le padding conserve une marge sur mobile sans largeur fixe débordante. */
-main { max-width: 64rem; margin: 2rem auto; padding: 0 1rem; }
-/* Les contrôles natifs héritent de la police pour une taille cohérente. */
+/* Interface CampusData : cartes, tableaux lisibles, thèmes clair et sombre. */
+:root {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light dark;
+  --bg: #f3f5fa; --card: #ffffff; --text: #1b2333; --muted: #5d677c;
+  --line: #dfe3ee; --accent: #3150d6; --accent-text: #ffffff; --soft: #edf0fd;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #10131b; --card: #191e2a; --text: #e9ecf5; --muted: #a3acc2;
+    --line: #2c3344; --accent: #8ea2ff; --accent-text: #10131b; --soft: #232a40;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; line-height: 1.5; background: var(--bg); color: var(--text); }
+main { max-width: 68rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+h1 {
+  margin: 0 0 1.5rem; padding: 1.5rem 1.75rem; border-radius: 1rem;
+  background: linear-gradient(120deg, #2438a8, #4f6ef0); color: #ffffff; font-size: 2rem;
+}
+h2 { font-size: 1.25rem; margin: 2rem 0 0.75rem; }
+h3 { font-size: 1.05rem; margin: 1.75rem 0 0.5rem; }
+#message:empty { display: none; }
+#message {
+  padding: 0.75rem 1rem; border-radius: 0.5rem; background: var(--soft);
+  border-left: 4px solid var(--accent);
+}
+#dataset-form, #dataset-detail {
+  background: var(--card); border: 1px solid var(--line); border-radius: 1rem;
+  padding: 1.25rem 1.5rem;
+}
+#dataset-form { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+#dataset-form h2 { flex-basis: 100%; margin: 0; }
+#dataset-detail { margin-top: 1.5rem; overflow-x: auto; }
+#dataset-detail[hidden] { display: none; }
+#detail-title { margin-top: 0; }
+#stats-form { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-bottom: 0.75rem; }
+label { color: var(--muted); font-size: 0.9rem; }
 input, textarea, select, button { font: inherit; }
-button { cursor: pointer; }
-/* Le curseur ne remplace pas l'attribut disabled géré dans le JavaScript. */
-button:disabled { cursor: wait; }
-/* Garder un focus visible et vérifier le contraste en modes clair et sombre. */
+input {
+  padding: 0.45rem 0.7rem; border: 1px solid var(--line); border-radius: 0.5rem;
+  background: var(--card); color: var(--text); max-width: 100%;
+}
+button {
+  padding: 0.45rem 1rem; border: 1px solid transparent; border-radius: 0.5rem;
+  background: var(--accent); color: var(--accent-text); font-weight: 600; cursor: pointer;
+}
+button:hover { filter: brightness(1.1); }
+button:disabled { cursor: wait; opacity: 0.6; }
 :focus-visible { outline: 3px solid #5684ff; outline-offset: 3px; }
+#datasets {
+  list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr));
+}
+#datasets li {
+  display: flex; align-items: center; gap: 0.5rem; padding: 0.75rem;
+  background: var(--card); border: 1px solid var(--line); border-radius: 0.75rem;
+}
+#datasets li button:first-child {
+  flex: 1; text-align: left; background: var(--soft); color: var(--text);
+}
+#datasets li button + button, #datasets li button:last-child:not(:first-child) {
+  background: transparent; border-color: var(--line); color: var(--muted); font-weight: 400;
+}
+table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+caption { text-align: left; color: var(--muted); font-size: 0.85rem; padding-bottom: 0.4rem; }
+th, td { padding: 0.55rem 0.7rem; text-align: left; border-bottom: 1px solid var(--line); }
+th { background: var(--soft); font-weight: 600; }
+td button { padding: 0.25rem 0.7rem; font-size: 0.85rem; }
+main > p:last-of-type { color: var(--muted); font-size: 0.8rem; margin-top: 2rem; overflow-wrap: anywhere; }
